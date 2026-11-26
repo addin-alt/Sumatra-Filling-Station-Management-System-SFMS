@@ -40,7 +40,7 @@
 | **01** | **16 October 2026** | **Orientation & Scope Definition**<br>&bull; Received project orientation.<br>&bull; Tasked with formulating domain understanding and proposing candidate project titles. | ✅ Done |
 | **02** | **30 October 2026** | **Project Acceptance & Systems Analysis**<br>&bull; **Proposal Accepted**: Supervisor officially approved *"Sumatra Filling Station Management System SFMS"*.<br>&bull; **Action Items**: Assigned to finalize comprehensive Requirement Analysis and prepare system Use Case Diagrams. | ✅ Done  |
 | **03** | **13 October 2026** | **Showed USD & Requiremnet Analysis**<br>&bull;  Sir suggests me some edits and upgrades on USD and told us to bring it on the next meeting.<br>| ✅ Done  |
-
+| **04** | **20 October 2026** | **Revised Analysis & ERD Development**<br>&bull; Presented the revised Use Case Diagram and Requirement Analysis.<br>&bull; Assigned to prepare the Entity Relationship Diagram (ERD), which has been completed. Also told us to prepare our log book for 4-weeks | ✅ Done |
 
 ### 👤 Author & Maintainer
 
