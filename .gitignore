@@ -1,0 +1,40 @@
+
+# macOS metadata files
+.DS_Store
+._*
+
+# Node.js dependencies
+node_modules/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# SQLite database files
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+
+# Build files
+dist/
+build/
+
+# Logs and testing
+*.log
+coverage/
+
+# Temporary files
+tmp/
+.temp/
+
+# Consistent database backups and local tooling
+backups/
+*.backup
+*.bak
+.npm-cache/
+releases/
+distribution/runtime/

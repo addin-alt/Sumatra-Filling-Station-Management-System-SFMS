@@ -1,0 +1,9 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    { "label": "SFMS: Development", "type": "shell", "command": "npm", "args": ["run", "dev"], "isBackground": true, "problemMatcher": [] },
+    { "label": "SFMS: Build frontend", "type": "shell", "command": "npm", "args": ["run", "build"], "group": "build", "problemMatcher": [] },
+    { "label": "SFMS: Production", "type": "shell", "command": "npm", "args": ["start"], "isBackground": true, "problemMatcher": [] },
+    { "label": "SFMS: Tests", "type": "shell", "command": "npm", "args": ["test"], "group": "test", "problemMatcher": [] }
+  ]
+}
