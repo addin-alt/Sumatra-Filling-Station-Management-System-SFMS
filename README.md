@@ -31,20 +31,20 @@ The system uses a lightweight relational SQLite database and a straightforward H
 ## Download & Run
 
 <div align="center">
-  <a href="https://github.com/addin-alt/Sumatra-Filling-Station-Management-System-SFMS/releases"><img src="https://img.shields.io/badge/Windows%20x64-Get%20Release-0078D4?style=for-the-badge&logo=windows&logoColor=white" alt="Windows release page" /></a>
-  <a href="https://github.com/addin-alt/Sumatra-Filling-Station-Management-System-SFMS/releases"><img src="https://img.shields.io/badge/macOS%20ARM64-Get%20Release-333333?style=for-the-badge&logo=apple&logoColor=white" alt="macOS release page" /></a>
+  <a href="https://github.com/addin-alt/Sumatra-Filling-Station-Management-System-SFMS/releases/download/v1.0.0/SFMS-Windows-x64.zip"><img src="https://img.shields.io/badge/Windows%20x64-Download-0078D4?style=for-the-badge&logo=windows&logoColor=white" alt="Windows release page" /></a>
+  <a href="https://github.com/addin-alt/Sumatra-Filling-Station-Management-System-SFMS/releases/download/v1.0.0/SFMS-macOS-Apple-Silicon.zip"><img src="https://img.shields.io/badge/macOS%20ARM64-Download-333333?style=for-the-badge&logo=apple&logoColor=white" alt="macOS release page" /></a>
 </div>
 
-The project version is **1.0.0**. Both platform launchers have been reported working by the project owner. Public GitHub Release publication and downloadable asset links are not yet confirmed; use the [Releases page](https://github.com/addin-alt/Sumatra-Filling-Station-Management-System-SFMS/releases) to check availability. The source-code ZIP from GitHub's **Code** menu is not the standalone portable package.
+The project version is **1.0.0**. Both platform launchers have been reported working by the project owner. Official v1.0.0 portable packages have been published; use the [Releases page](https://github.com/addin-alt/Sumatra-Filling-Station-Management-System-SFMS/releases) to check availability. The source-code ZIP from GitHub's **Code** menu is not the standalone portable package.
 
-| Platform | Intended release archive | Launcher | Local status |
+| Platform | Release archive | Launcher | Local status |
 | :--- | :--- | :--- | :--- |
 | Windows x64 | `SFMS-Windows-x64.zip` | `Start SFMS.exe` | Startup confirmed by owner |
 | macOS Apple Silicon (ARM64) | `SFMS-macOS-Apple-Silicon.zip` | `Start SFMS.app` | Finder startup confirmed by owner |
 
 ### One-click startup
 
-1. Download the ZIP for your operating system when available.
+1. Download the ZIP for your operating system.
 2. Extract the entire archive into a writable folder. Do not run the launcher from inside the ZIP.
 3. Double-click **Start SFMS.exe** on Windows or **Start SFMS.app** on an Apple Silicon Mac.
 4. The launcher starts the local server and opens SFMS in your default browser when ready.
@@ -374,7 +374,7 @@ The latest academic diagrams are conceptual representations. Final comparison ag
 | Windows x64 one-click startup | Confirmed by project owner |
 | Full network-isolated offline testing | Not yet documented |
 | Full post-redesign browser workflow, responsive and physical print verification | Pending final documentation/verification |
-| Public release publication and download verification | Pending confirmation |
+| Public release publication | v1.0.0 published |
 
 The tests cover authentication, permissions, stock reservation, exact financial calculations, duplicate prevention, payments, receipts, inventory, shift reconciliation, migrations, owner maintenance, persistence and frontend template structure. A passing template test does not replace interactive browser testing.
 
