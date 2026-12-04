@@ -1,6 +1,7 @@
 import { transaction } from '../database.js';
 import { fail, found, required, integer, choice, now } from './validation.js';
 import { permit } from './auth.js';
+import { displayStation } from './branding.js';
 
 export const activeShift = db => foundShift(db.prepare('SELECT * FROM work_shifts WHERE closed_at IS NULL').get());
 function foundShift(shift) { if (!shift) fail('The manager must open a work shift first.', 409); return shift; }
@@ -17,7 +18,7 @@ export function setupData(db) {
   const nozzles = db.prepare(`SELECT n.*, p.number AS pump_number, t.number AS tank_number, f.name AS fuel_name,
     f.price_poisha, t.stock_ml FROM nozzles n JOIN pumps p ON p.id=n.pump_id
     JOIN storage_tanks t ON t.id=n.tank_id JOIN fuel_types f ON f.id=t.fuel_type_id`).all();
-  return { station: db.prepare('SELECT * FROM fuel_stations').get(), fuels: db.prepare('SELECT * FROM fuel_types').all(), tanks,
+  return { station: displayStation(db.prepare('SELECT * FROM fuel_stations').get()), fuels: db.prepare('SELECT * FROM fuel_types').all(), tanks,
     pumps: db.prepare('SELECT * FROM pumps').all(), nozzles, shift: db.prepare('SELECT * FROM work_shifts WHERE closed_at IS NULL').get() || null };
 }
 export function saveStation(db, user, body) {

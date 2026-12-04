@@ -3,6 +3,15 @@ import { resolve,sep } from 'node:path';
 import { rootDirectory } from '../config.js';
 
 // =====================================================
+// SECTION: LEGACY STATION ADDRESS DISPLAY
+// =====================================================
+// Preserve existing owner data; remove only the obsolete seed suffix in responses.
+export function displayStation(station) {
+  if (!station) return station;
+  return { ...station, address: station.address.replace(/\s*·\s*University demonstration\s*$/i, '') };
+}
+
+// =====================================================
 // SECTION: OFFICIAL LOGO FROM THE MASTER FRONTEND DOCUMENT
 // =====================================================
 export function stationBranding() {

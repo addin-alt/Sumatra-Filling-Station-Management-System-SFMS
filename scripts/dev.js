@@ -8,7 +8,7 @@ import { createServer } from 'vite';
 // =====================================================
 let backend,vite,watcher,restartTimer,stopping=false,restarting=false;
 function startBackend() {
-  backend=spawn(process.execPath,['backend/src/server.js'],{cwd:rootDirectory,stdio:'inherit'});
+  backend=spawn(process.execPath,['backend/src/server.js'],{cwd:rootDirectory,stdio:['inherit','inherit','inherit','ipc']});
   backend.once('error',error=>{console.error(error.message);stop(1);});
   backend.once('exit',code=>{if(!restarting&&!stopping)stop(code || 0);});
 }
@@ -18,7 +18,8 @@ async function stopBackend() {
   await new Promise(resolve=>{
     const deadline=setTimeout(()=>{console.error('Backend did not stop within six seconds.');child.kill('SIGKILL');},6000);
     child.once('exit',()=>{clearTimeout(deadline);resolve();});
-    child.kill('SIGTERM');
+    if(child.connected)child.send({type:'sfms:shutdown'});
+    else child.kill('SIGTERM');
   });
 }
 async function stop(code=0) {
@@ -28,8 +29,10 @@ async function stop(code=0) {
   await Promise.all([stopBackend(),vite?.close()]);
   process.exitCode=code;
   console.log('SFMS development stopped. Watchers and child process closed.');
+  if(process.connected)process.disconnect();
 }
 for(const signal of ['SIGINT','SIGTERM','SIGHUP'])process.on(signal,()=>stop());
+process.on('message',message=>{if(message?.type==='sfms:shutdown')stop();});
 
 // =====================================================
 // SECTION: SINGLE BACKEND RESTART AND FRONTEND WATCHER LIFECYCLE

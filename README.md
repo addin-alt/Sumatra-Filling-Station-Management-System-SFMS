@@ -10,7 +10,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-176B55?style=flat-square" alt="MIT License" /></a>
   <img src="https://img.shields.io/badge/Windows-x64-0078D4?style=flat-square&logo=windows&logoColor=white" alt="Windows x64" />
   <img src="https://img.shields.io/badge/macOS-Apple%20Silicon-333333?style=flat-square&logo=apple&logoColor=white" alt="macOS Apple Silicon" />
-  <img src="https://img.shields.io/badge/Automated%20tests-74%20passed-176B55?style=flat-square" alt="74 automated tests passed in the reported build" />
+  <img src="https://img.shields.io/badge/Automated%20tests-75%20passed-176B55?style=flat-square" alt="75 automated tests passed in the reported build" />
 
   <p><a href="#download--run"><strong>Download & Run</strong></a> · <a href="#features">Features</a> · <a href="#developer-setup">Developer Setup</a> · <a href="#academic-documentation">Diagrams</a> · <a href="#author--supervisor">Author</a></p>
 
@@ -366,7 +366,7 @@ The latest academic diagrams are conceptual representations. Final comparison ag
 
 | Verification | Result / status |
 | :--- | :--- |
-| Latest reported automated test suite | **74 passed, 0 failed** |
+| Latest reported automated test suite | **75 passed, 0 failed** |
 | Production frontend build | Passed in the reported build |
 | Database integrity and foreign key checks | Passed in the reported build |
 | macOS isolated extraction, initialization, restart and shutdown | Passed in the packaging report |

@@ -54,6 +54,17 @@ test('01 Application health and automatic persistent database initialization',as
   assert.equal(db.prepare('PRAGMA journal_mode').get().journal_mode,'delete');
   assert.equal(db.prepare('SELECT COUNT(*) count FROM schema_migrations').get().count,4);
   assert.equal(db.prepare('SELECT COUNT(*) count FROM fuel_sales').get().count,0);
+  assert.equal(db.prepare('SELECT address FROM fuel_stations WHERE id=1').get().address,'Dhaka, Bangladesh');
+});
+test('Legacy seed suffix is hidden from public and manager views without changing stored station data',async()=>{
+  const legacy='Dhaka, Bangladesh · University demonstration';
+  db.prepare('UPDATE fuel_stations SET address=? WHERE id=1').run(legacy);
+  try {
+    assert.equal((await request('/public/station')).data.station.address,'Dhaka, Bangladesh');
+    await signIn('manager','Manager@12345');
+    assert.equal((await request('/stations',{as:'manager'})).data.station.address,'Dhaka, Bangladesh');
+    assert.equal(db.prepare('SELECT address FROM fuel_stations WHERE id=1').get().address,legacy);
+  } finally { db.prepare('UPDATE fuel_stations SET address=? WHERE id=1').run('Dhaka, Bangladesh'); }
 });
 test('02 Valid staff login, secure cookie and invalid credentials',async()=>{
   const manager=await signIn('manager','Manager@12345');assert.equal(manager.user.role,'MANAGER');assert.equal(manager.user.password_hash,undefined);

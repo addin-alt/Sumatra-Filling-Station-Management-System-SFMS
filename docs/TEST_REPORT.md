@@ -1,5 +1,17 @@
 # Actual test report
 
+## Final UI branding and workflow validation — 4 December 2026
+
+- `npm test`: **75 passed, 0 failed**. Added a test that a legacy station address is clean in public and manager API responses while the stored row remains unchanged; fresh seeding now checks the clean address.
+- `npm run build`: passed; six Vite modules. No frontend markup, styling or JavaScript changed.
+- Full workflow: actionlint 1.7.12 passed; VS Code Problems reports no errors. Corrected invalid macOS hosted runner label and quoted YAML trigger key.
+- Apple Silicon ZIP rebuilt (Node 24.11.1, official runtime checksum verification) and isolated extracted-package smoke passed, including public address, database integrity, migrations, duplicate launch, restart and graceful shutdown. One earlier package attempt encountered a transient official-download timeout; retry succeeded.
+- Operational database read-only SHA-256 was identical before and after packaging; integrity `ok`, no foreign-key violations, four migrations, three staff, zero sales/payments, and the owner address `Mirpur-1, Dhaka, Bangladesh` were retained. Windows native build and extracted-package test remain unverified until GitHub Actions runs.
+
+## Shutdown correction verification — 4 December 2026
+
+The first post-edit full run passed 72/74 and exposed an IPC channel left open by the development supervisor; this was fixed. The final local macOS `npm test` passed **74/74**. Production `npm run build` passed (six modules). The extracted Apple Silicon package was rebuilt and its smoke test passed using a temporary database: bundled runtime, fresh migrations, integrity and foreign keys, duplicate launch, actual shutdown control, released port, stable password hash and restart. Windows-native suite, package build and extracted-package smoke remain pending until the updated GitHub Actions workflow runs. No operational database was used for tests or packaging.
+
 ## Portable distribution checks — 4 December 2026
 
 - Existing full suite: 74 passed, 0 failed, 0 skipped, using local Node 24.11.1; the first sandbox run failed before tests due host OpenSSL configuration access, then the approved external run passed.

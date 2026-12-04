@@ -6,6 +6,7 @@ import * as sales from '../services/sales.js';
 import * as payments from '../services/payments.js';
 import { report,reportCsv } from '../services/reports.js';
 import { transactionPdf,qrImage } from '../services/documents.js';
+import { displayStation } from '../services/branding.js';
 import { fail,identifier } from '../services/validation.js';
 
 export function apiRouter(db,config) {
@@ -34,7 +35,7 @@ export function apiRouter(db,config) {
     const result=auth.login(db,req.body);res.cookie('sfms_session',result.token,cookieOptions);ok(res,{user:result.user,csrfToken:result.csrfToken});
   });
   router.use('/public',rateLimit({windowMs:60*1000,limit:120,legacyHeaders:false,standardHeaders:'draft-8',message:{error:{message:'Too many lookups. Please try again shortly.'}}}));
-  router.get('/public/station',(req,res)=>ok(res,{station:db.prepare('SELECT name,address FROM fuel_stations').get(),fuels:db.prepare('SELECT name,price_poisha FROM fuel_types').all()}));
+  router.get('/public/station',(req,res)=>ok(res,{station:displayStation(db.prepare('SELECT name,address FROM fuel_stations').get()),fuels:db.prepare('SELECT name,price_poisha FROM fuel_types').all()}));
   router.get('/public/sales/:reference',(req,res)=>ok(res,sales.publicSale(db,sales.lookupSale(db,req.params.reference))));
   router.get('/public/sales/:reference/qr',async(req,res)=>{const sale=sales.lookupSale(db,req.params.reference);res.type('png').send(await qrImage(config.baseUrl,sale.slip_number));});
   router.get('/public/sales/:reference/:kind.pdf',async(req,res)=>{

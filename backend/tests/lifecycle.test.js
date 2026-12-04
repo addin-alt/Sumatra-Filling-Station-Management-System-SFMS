@@ -20,7 +20,7 @@ async function freePort() {
   await new Promise(resolve=>server.close(resolve));return port;
 }
 function launch(script,env) {
-  const child=spawn(process.execPath,[script],{cwd:rootDirectory,env:{...process.env,...env},stdio:['ignore','pipe','pipe']});
+  const child=spawn(process.execPath,[script],{cwd:rootDirectory,env:{...process.env,...env},stdio:['ignore','pipe','pipe','ipc']});
   let output='';
   child.stdout.on('data',data=>output+=data);child.stderr.on('data',data=>output+=data);
   const exited=new Promise(resolve=>child.once('exit',(code,signal)=>resolve({code,signal})));
@@ -36,7 +36,8 @@ async function ready(process,port) {
   assert.fail(`Server did not become ready: ${process.output()}`);
 }
 async function stop(process,signal) {
-  process.child.kill(signal);
+  if(globalThis.process.platform==='win32')process.child.send({type:'sfms:shutdown'});
+  else process.child.kill(signal);
   let deadline;
   try {
     const result=await Promise.race([process.exited,new Promise((resolve,reject)=>{

@@ -51,8 +51,8 @@ for (const platform of platforms) {
     cpSync(resolve(root, 'frontend/dist'), resolve(app, 'frontend/dist'), { recursive: true,
       filter: clean });
     copyFileSync(resolve(root, 'scripts/portable-launch.js'), resolve(app, 'scripts/portable-launch.js'));
-    const npm = resolve(dirname(process.execPath), process.platform === 'win32' ? 'npm.cmd' : 'npm');
-    run(npm, ['ci', '--omit=dev', '--ignore-scripts', '--no-audit', '--no-fund'], { cwd: app });
+    const npmCli = process.env.npm_execpath || resolve(dirname(process.execPath), 'node_modules/npm/bin/npm-cli.js');
+    run(process.execPath, [npmCli, 'ci', '--omit=dev', '--ignore-scripts', '--no-audit', '--no-fund'], { cwd: app });
     const notices = [];
     for (const name of readdirSync(resolve(app, 'node_modules'))) {
       if (name.startsWith('.')) continue;
@@ -76,7 +76,7 @@ for (const platform of platforms) {
     const extracted = resolve(work, 'runtime-extract');
     mkdirSync(extracted);
     if (platform === 'macos') run('tar', ['-xzf', downloaded, '-C', extracted]);
-    else run('unzip', ['-q', downloaded, '-d', extracted]);
+    else run('tar', ['-xf', downloaded, '-C', extracted]);
     const runtimeRoot = resolve(extracted, readdirSync(extracted).find(name => name.startsWith('node-v')));
     mkdirSync(resolve(app, 'runtime'));
     copyFileSync(resolve(runtimeRoot, platform === 'macos' ? 'bin/node' : 'node.exe'), resolve(app, 'runtime', platform === 'macos' ? 'node' : 'node.exe'));
@@ -100,14 +100,14 @@ for (const platform of platforms) {
     } else {
       writeFileSync(resolve(app, 'Start SFMS.bat'), '@echo off\r\ncd /d "%~dp0"\r\n"%~dp0runtime\\node.exe" "%~dp0scripts\\portable-launch.js"\r\npause\r\n');
       writeFileSync(resolve(app, 'Stop SFMS.bat'), '@echo off\r\n"%~dp0runtime\\node.exe" "%~dp0scripts\\portable-launch.js" --stop\r\n');
-      if (process.platform === 'win32') run('cl', ['/nologo', '/O2', '/W3', '/DUNICODE', '/D_UNICODE', resolve(root, 'distribution/windows/launcher.c'), '/link', '/SUBSYSTEM:WINDOWS', `/OUT:${resolve(app, 'Start SFMS.exe')}`], { cwd: work, shell: true });
+      if (process.platform === 'win32') run('cl', ['/nologo', '/O2', '/MT', '/W3', '/DUNICODE', '/D_UNICODE', resolve(root, 'distribution/windows/launcher.c'), '/link', '/SUBSYSTEM:WINDOWS', `/OUT:${resolve(app, 'Start SFMS.exe')}`], { cwd: work });
     }
     const forbidden = ['sfms.db', '.env', '.DS_Store'];
     function audit(path) { for (const name of readdirSync(path)) { if (forbidden.includes(name) || name.startsWith('._')) throw new Error(`Private/metadata file in release: ${name}`); const child = resolve(path, name); if (statSync(child).isDirectory()) audit(child); } }
     audit(app);
     const output = resolve(releases, platform === 'macos' ? 'SFMS-macOS-Apple-Silicon.zip' : 'SFMS-Windows-x64.zip');
     if (platform === 'macos') run('ditto', ['-c', '-k', '--keepParent', '--norsrc', app, output]);
-    else run('zip', ['-q', '-r', output, 'SFMS', '-x', '*/._*', '*/.DS_Store'], { cwd: work });
+    else run('tar', ['-a', '-c', '-f', output, '-C', work, 'SFMS']);
     console.log(`${basename(output)} ${statSync(output).size} bytes SHA256 ${sha(readFileSync(output))}`);
   } finally { rmSync(work, { recursive: true, force: true }); }
 }

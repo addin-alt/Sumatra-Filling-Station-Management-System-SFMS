@@ -3,6 +3,7 @@ import { transaction } from '../database.js';
 import { fail, found, integer, choice, totalPoisha, amountPresetMl, now } from './validation.js';
 import { permit } from './auth.js';
 import { activeShift, reservedStock } from './station.js';
+import { displayStation } from './branding.js';
 
 export const reference = prefix => `${prefix}-${randomBytes(12).toString('hex').toUpperCase()}`;
 export function ownSale(db,user,id) {
@@ -96,7 +97,7 @@ export function lookupSale(db,ref) {
 export function publicSale(db,sale) {
   const payment=db.prepare("SELECT method,confirmed_poisha,confirmed_at FROM payments WHERE sale_id=? AND status='SUCCESS'").get(sale.id);
   // Deliberate allowlist: no staff information, sequential IDs, internal shifts or payment attempts.
-  return { station: db.prepare('SELECT name,address FROM fuel_stations WHERE id=1').get(), slip_number:sale.slip_number,
+  return { station: displayStation(db.prepare('SELECT name,address FROM fuel_stations WHERE id=1').get()), slip_number:sale.slip_number,
     receipt_number:sale.receipt_number,finalized_at:sale.finalized_at,fuel_name:sale.fuel_name,pump_number:sale.pump_number,
     nozzle_number:sale.nozzle_number,quantity_ml:sale.quantity_ml,price_poisha:sale.price_poisha,total_poisha:sale.total_poisha,
     payment_status:sale.payment_status,balance_poisha:sale.payment_status === 'PAID' ? 0 : sale.total_poisha,payment:payment || null };

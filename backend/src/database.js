@@ -53,13 +53,13 @@ function migrate(db) {
 }
 
 // =====================================================
-// SECTION: REPEATABLE DEMONSTRATION DATA
+// SECTION: REPEATABLE INITIAL STATION DATA
 // =====================================================
 function seed(db) {
   // Existing station means initialization already ran; never reset passwords or operations.
   transaction(db, () => {
     if (db.prepare('SELECT id FROM fuel_stations WHERE id = 1').get()) return;
-    db.prepare('INSERT INTO fuel_stations VALUES (1, ?, ?)').run('Sumatra Filling Station', 'Dhaka, Bangladesh · University demonstration');
+    db.prepare('INSERT INTO fuel_stations VALUES (1, ?, ?)').run('Sumatra Filling Station', 'Dhaka, Bangladesh');
     const users = [['Station Manager','manager','MANAGER'],['Fuel Attendant','attendant','ATTENDANT'],['Cashier','cashier','CASHIER']];
     for (const [name, username, role] of users) {
       const password = process.env[`DEMO_${role}_PASSWORD`] || `${username === 'manager' ? 'Manager' : username === 'attendant' ? 'Attendant' : 'Cashier'}@12345`;

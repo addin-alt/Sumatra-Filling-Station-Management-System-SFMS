@@ -36,7 +36,7 @@ export async function transactionPdf(sale,kind,baseUrl) {
   for (const [label,value] of rows) { pdf.font('Helvetica-Bold').text(label,{continued:true});pdf.font('Helvetica').text(`: ${value}`).moveDown(.4); }
   pdf.moveDown(.4);
   if (!paid) pdf.fontSize(8).text('Original unpaid slip. Current settlement status is available through the QR code.');
-  pdf.fontSize(8).text('University demonstration. No tax or discount applied.').moveDown(.5);
+  pdf.fontSize(8).text('No tax or discount applied.').moveDown(.5);
   const y=pdf.y;
   pdf.image(qr,32,y,{width:86});
   pdf.text('Scan to view this transaction.\nKeep this reference private.',130,y+12,{width:220});
