@@ -1,8 +1,13 @@
+#pragma comment(lib, "User32.lib")
 // =====================================================
 // SECTION: NATIVE UNICODE WINDOWS LAUNCHER
 // =====================================================
+#ifndef UNICODE
 #define UNICODE
+#endif
+#ifndef _UNICODE
 #define _UNICODE
+#endif
 #include <windows.h>
 #include <wchar.h>
 
